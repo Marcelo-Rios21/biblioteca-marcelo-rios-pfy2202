@@ -1,0 +1,26 @@
+{
+  "all": true,
+  "include": [
+    "src/**/*.js",
+    "src/**/*.jsx"
+  ],
+  "exclude": [
+    "node_modules/**",
+    "tests/**",
+    "cypress/**"
+  ],
+  "extension": [
+    ".js",
+    ".jsx"
+  ],
+  "report-dir": "coverage/e2e",
+  "temp-dir": ".nyc_output",
+  "reporter": [
+    "text",
+    "html",
+    "lcov",
+    "json-summary"
+  ],
+  "excludeAfterRemap": true,
+  "per-file": false
+}
