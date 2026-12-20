@@ -27,7 +27,7 @@ export default function UsersPage() {
 
   return (
     <section>
-      <h1 className="mb-6 text-3xl font-bold">
+      <h1 className="mb-7 font-display text-4xl font-semibold tracking-tight text-library-950 sm:text-5xl">
         Usuarios y préstamos
       </h1>
 
@@ -41,11 +41,17 @@ export default function UsersPage() {
       ) : items.length === 0 ? (
         <EmptyState message="No hay usuarios registrados." />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {items.map((user) => (
-            <UserCard key={user.id} user={user} />
-          ))}
-        </div>
+        <>
+          <p className="mb-5 text-sm font-semibold text-library-950">
+            {items.length} usuarios registrados
+          </p>
+
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {items.map((user) => (
+              <UserCard key={user.id} user={user} />
+            ))}
+          </div>
+        </>
       )}
     </section>
   )

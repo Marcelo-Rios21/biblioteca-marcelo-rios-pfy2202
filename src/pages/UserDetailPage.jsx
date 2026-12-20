@@ -31,7 +31,7 @@ export default function UserDetailPage() {
       <Link
         to="/usuarios"
         data-cy="back-to-users"
-        className="mb-5 inline-block text-blue-700 underline"
+        className="mb-6 inline-flex rounded-lg border border-library-700 px-4 py-2 text-sm font-semibold text-library-700 hover:bg-library-50"
       >
         Volver a usuarios
       </Link>
@@ -47,11 +47,11 @@ export default function UserDetailPage() {
         />
       ) : (
         <>
-          <h1 className="text-3xl font-bold">
+          <h1 className="font-display text-4xl font-semibold tracking-tight text-library-950 sm:text-5xl">
             {detail.name}
           </h1>
 
-          <p className="my-4 text-slate-600">
+          <p className="my-6 text-sm font-semibold text-stone-600">
             {detail.activeLoanCount} préstamos activos de {detail.totalLoanCount} registrados.
           </p>
 

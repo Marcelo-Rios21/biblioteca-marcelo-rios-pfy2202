@@ -1,1 +1,36 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
+
+@theme {
+  --color-library-50: #edf4f0;
+  --color-library-100: #dcece4;
+  --color-library-700: #285c4c;
+  --color-library-800: #1e493c;
+  --color-library-950: #143328;
+  --color-paper: #f7f5ee;
+
+  --font-display: Georgia, Cambria, "Times New Roman", serif;
+}
+
+@layer base {
+  body {
+    min-width: 320px;
+    background: var(--color-paper);
+    color: #24332c;
+  }
+
+  button,
+  select,
+  input[type="checkbox"] {
+    cursor: pointer;
+  }
+
+  :is(a, button, select, input):focus-visible {
+    outline: 3px solid #b78629;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #dcece4;
+    color: #143328;
+  }
+}

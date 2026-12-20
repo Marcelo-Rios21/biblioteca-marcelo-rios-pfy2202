@@ -6,55 +6,63 @@ export default function LoanCard({ loan }) {
   return (
     <article
       data-cy="loan-card"
-      className="rounded-xl border border-slate-200 bg-white p-5"
+      className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold">
-          {loan.book.title}
-        </h2>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 className="font-display text-2xl font-semibold text-library-950">
+            {loan.book.title}
+          </h2>
+
+          <p className="mt-1 text-sm text-stone-600">
+            {loan.book.author}
+          </p>
+        </div>
 
         <span
-          className={`rounded px-3 py-1 text-sm font-medium ${
+          className={`rounded-full px-3 py-1 text-xs font-semibold ${
             isActive
-              ? 'bg-amber-100 text-amber-800'
-              : 'bg-emerald-100 text-emerald-800'
+              ? 'bg-amber-100 text-amber-900'
+              : 'bg-library-100 text-library-950'
           }`}
         >
           {isActive ? 'Activo' : 'Devuelto'}
         </span>
       </div>
 
-      <p className="mt-1 text-slate-600">
-        {loan.book.author}
-      </p>
-
-      <p className="mt-2 text-sm">
+      <p className="mt-3 text-xs text-stone-500">
         ISBN: {loan.book.isbn}
       </p>
 
-      <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+      <dl className="mt-5 grid gap-3 rounded-xl bg-paper p-4 sm:grid-cols-3">
         <div>
-          <dt className="text-sm font-medium">
+          <dt className="text-xs font-medium text-stone-600">
             Fecha de préstamo
           </dt>
 
-          <dd>{formatDate(loan.loanDate)}</dd>
+          <dd className="mt-1 font-semibold">
+            {formatDate(loan.loanDate)}
+          </dd>
         </div>
 
         <div>
-          <dt className="text-sm font-medium">
+          <dt className="text-xs font-medium text-stone-600">
             Devolución prevista
           </dt>
 
-          <dd>{formatDate(loan.dueDate)}</dd>
+          <dd className="mt-1 font-semibold">
+            {formatDate(loan.dueDate)}
+          </dd>
         </div>
 
         <div>
-          <dt className="text-sm font-medium">
+          <dt className="text-xs font-medium text-stone-600">
             Devolución efectiva
           </dt>
 
-          <dd>{formatDate(loan.returnedAt)}</dd>
+          <dd className="mt-1 font-semibold">
+            {formatDate(loan.returnedAt)}
+          </dd>
         </div>
       </dl>
     </article>
