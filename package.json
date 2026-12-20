@@ -6,13 +6,17 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "eslint .",
+    "lint": "eslint . --ignore-pattern coverage/ --ignore-pattern .nyc_output/",
     "preview": "vite preview",
     "dev:server": "node server/index.js",
     "verify:data": "node server/verification/verifyData.js",
     "verify:http": "node server/verification/verifyHttp.js",
     "verify:store": "node server/verification/verifyStore.js",
-    "dev:all": "concurrently --kill-others npm:dev:server npm:dev"
+    "dev:all": "concurrently --kill-others npm:dev:server npm:dev",
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand",
+    "test:unit": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand",
+    "test:coverage": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --coverage",
+    "test:coverage:unit": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --coverage --config jest.unit.config.cjs"
   },
   "dependencies": {
     "@reduxjs/toolkit": "2.16.0",
@@ -24,16 +28,26 @@
     "react-router": "8.5.5"
   },
   "devDependencies": {
+    "@babel/core": "7.29.21",
+    "@babel/preset-env": "7.29.20",
+    "@babel/preset-react": "7.29.17",
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "4.3.5",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "babel-jest": "30.5.2",
     "concurrently": "10.1.0",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.0",
+    "jest": "30.5.2",
+    "jest-environment-jsdom": "30.5.2",
     "tailwindcss": "4.3.5",
     "vite": "^8.4.3"
   }
